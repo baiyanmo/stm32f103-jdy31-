@@ -1,0 +1,23 @@
+# Keil uVision 项目文件
+*.uvguix*
+*.bak
+*.ddk
+*.edk
+*.lst
+*.lnp
+*.mpf
+*.mpj
+*.obj
+*.omf
+*.plg
+*.rpt
+*.tmp
+*.__i
+*._ia
+
+# 编译输出目录
+Objects/
+Listings/
+
+# 调试配置
+DebugConfig/*.dep
