@@ -1,69 +1,47 @@
-# STM32蓝牙串口通信项目
+# STM32 蓝牙串口通信 (JDY-31)
 
-基于STM32F103C8的蓝牙串口通信实现，使用JDY-31蓝牙模块进行无线数据传输。
+基于 STM32F103C8T6 + JDY-31 蓝牙模块的无线串口通信项目，配套 OLED 显示与 PC 端 Winform 调试工具。
 
-## 项目简介
-
-本项目实现了STM32单片机通过JDY-31蓝牙模块进行串口通信的功能，支持与PC端、手机等设备的无线数据交互。
+[![Stars](https://img.shields.io/github/stars/baiyanmo/stm32f103-jdy31-?style=flat)](https://github.com/baiyanmo/stm32f103-jdy31-/stargazers)
+[![STM32](https://img.shields.io/badge/STM32-F103-blue)](https://www.st.com)
+[![Keil](https://img.shields.io/badge/Keil-uVision5-green)](https://www.keil.com)
 
 ## 硬件配置
-
-- **MCU**: STM32F103C8T6
-- **蓝牙模块**: JDY-31
-- **显示**: OLED显示屏
-- **其他**: LED指示灯、按键等
+- MCU: STM32F103C8T6
+- 蓝牙: JDY-31 模块
+- 显示: OLED 显示屏
+- 其他: LED 指示灯、按键
 
 ## 功能特性
+- 串口数据收发
+- JDY-31 蓝牙无线通信
+- OLED 实时信息显示
+- LED 状态指示
+- 配套 Winform 上位机调试工具
+- 自动检测串口脚本
 
-- 串口数据发送与接收
-- 蓝牙无线通信
-- OLED显示
-- LED状态指示
-
-## 目录结构
-
-```
-├── Hardware/          # 硬件驱动代码
-│   ├── Serial.c/h    # 串口驱动
-│   ├── OLED.c/h      # OLED显示驱动
-│   ├── LED.c/h       # LED驱动
-│   └── Key.c/h       # 按键驱动
-├── Library/          # STM32标准外设库
-├── Start/            # 启动文件
-├── System/           # 系统文件（延时等）
-├── User/             # 用户代码
-│   └── main.c       # 主程序
-├── winform/          # PC端调试工具（C#）
-├── JDY31_无线串口说明.md  # JDY-31模块使用说明
-├── 手动连接指南.md         # 蓝牙连接指南
-└── 自动检测JDY31串口.bat   # 串口检测工具
-```
+## 项目结构
+- Hardware/: 硬件驱动 (Serial, OLED, LED, Key)
+- User/main.c: 主程序
+- winform/: C# Winform 调试工具
+- JDY31 说明: 模块使用文档
+- 手动连接指南: 蓝牙配对指南
 
 ## 开发环境
+- IDE: Keil uVision 5
+- 编译器: ARM Compiler
+- 调试器: ST-Link
 
-- **IDE**: Keil uVision 5
-- **编译器**: ARM Compiler
-- **调试器**: ST-Link
-
-## 使用说明
-
-1. 使用Keil打开 `Project.uvprojx` 工程文件
-2. 编译项目
-3. 通过ST-Link将程序下载到STM32
-4. 配置JDY-31蓝牙模块（参考`JDY31_无线串口说明.md`）
-5. 使用串口调试助手或配套的WinForm工具进行通信测试
+## 快速开始
+1. Keil 打开 Project.uvprojx
+2. 编译，ST-Link 下载到 STM32
+3. 配置 JDY-31 蓝牙模块
+4. 使用串口助手或 Winform 工具测试
 
 ## 注意事项
+- 确保 JDY-31 波特率与程序一致
+- 上电前检查接线
+- 首次使用先配对蓝牙设备
 
-- 确保JDY-31模块的波特率与程序中设置一致
-- 检查接线是否正确（参考`接线检查.txt`）
-- 首次使用需要先配对蓝牙设备
-
-## 相关文档
-
-- [JDY-31模块使用说明](JDY31_无线串口说明.md)
-- [蓝牙手动连接指南](手动连接指南.md)
-
-## 许可
-
-本项目仅供学习交流使用。
+## 许可证
+MIT
